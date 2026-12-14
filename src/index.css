@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 39 45% 98%; /* Warm cream #FDFBF7 */
+    --foreground: 262 14% 18%; /* Deep plum charcoal */
+    --card: 0 0% 100%;
+    --card-foreground: 262 14% 18%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 262 14% 18%;
+    --primary: 261 45% 58%; /* Lavender #8C6EC7 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 136 20% 92%; /* Soft sage #E5EDE6 */
+    --secondary-foreground: 136 25% 24%;
+    --muted: 37 32% 94%; /* Cream #F3ECE0 */
+    --muted-foreground: 262 10% 44%;
+    --accent: 342 75% 95%; /* Subtle pink blush #FBEAEF */
+    --accent-foreground: 342 45% 34%;
+    --destructive: 0 70% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 35 24% 89%;
+    --input: 35 24% 87%;
+    --ring: 261 45% 58%;
+    --radius: 0.85rem;
+  }
+
+  .dark {
+    --background: 258 18% 10%;
+    --foreground: 38 30% 94%;
+    --card: 258 16% 13%;
+    --card-foreground: 38 30% 94%;
+    --popover: 258 16% 13%;
+    --popover-foreground: 38 30% 94%;
+    --primary: 261 52% 68%;
+    --primary-foreground: 258 20% 10%;
+    --secondary: 138 15% 20%;
+    --secondary-foreground: 138 25% 88%;
+    --muted: 258 14% 18%;
+    --muted-foreground: 260 12% 68%;
+    --accent: 342 28% 22%;
+    --accent-foreground: 342 60% 88%;
+    --destructive: 0 65% 54%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 258 14% 22%;
+    --input: 258 14% 24%;
+    --ring: 261 52% 68%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+/* Custom Theme Accents */
+[data-theme='sage-garden'] {
+  --primary: 138 24% 43%;
+  --ring: 138 24% 43%;
+}
+
+[data-theme='blush-editorial'] {
+  --primary: 342 46% 56%;
+  --ring: 342 46% 56%;
+}
+
+/* Rich-text Tiptap Editor Styling */
+.ProseMirror {
+  outline: none;
+  min-height: 280px;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  color: hsl(var(--muted-foreground));
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.ProseMirror h1 {
+  @apply font-serif text-3xl font-semibold mt-5 mb-3;
+}
+
+.ProseMirror h2 {
+  @apply font-serif text-2xl font-semibold mt-4 mb-2;
+}
+
+.ProseMirror h3 {
+  @apply font-serif text-xl font-semibold mt-3 mb-2;
+}
+
+.ProseMirror ul {
+  @apply list-disc pl-6 my-2 space-y-1;
+}
+
+.ProseMirror ol {
+  @apply list-decimal pl-6 my-2 space-y-1;
+}
+
+.ProseMirror blockquote {
+  @apply border-l-4 border-primary/40 pl-4 italic text-muted-foreground my-3;
+}
+
+.ProseMirror a {
+  @apply text-primary underline underline-offset-2;
+}
+
+.ProseMirror img {
+  @apply rounded-xl max-w-full my-3 shadow-soft;
+}
+
+/* Subtle paper patterns for previews */
+.bg-paper-dots {
+  background-image: radial-gradient(circle, rgba(140, 110, 199, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
